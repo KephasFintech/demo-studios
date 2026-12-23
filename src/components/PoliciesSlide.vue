@@ -22,8 +22,8 @@ const policies = [
 </script>
 
 <template>
-    <div class="mx-auto flex h-full w-full max-w-6xl flex-col justify-center px-4 sm:px-6">
-        <div class="grid items-center gap-5 lg:grid-cols-12">
+    <div class="mx-auto w-full max-w-6xl px-4 py-4 pb-6 sm:px-6 lg:flex lg:min-h-full lg:flex-col lg:justify-center lg:py-0">
+        <div class="grid items-center gap-4 sm:gap-5 lg:grid-cols-12">
             <!-- Policies -->
             <div class="glass-dark rounded-[28px] p-6 sm:p-8 lg:col-span-7">
                 <p class="text-[10px] font-semibold tracking-[0.22em] uppercase" :style="{ color: accentColor }">

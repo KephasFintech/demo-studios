@@ -28,7 +28,7 @@ function selectSection(index: number): void {
 </script>
 
 <template>
-    <div class="relative flex h-screen w-screen flex-col justify-between overflow-hidden bg-[#09080c] text-white">
+    <div class="relative flex h-[100dvh] w-screen flex-col justify-between overflow-hidden bg-[#09080c] text-white">
         <!-- FULL-BLEED DARKENED LUXURY NAIL STUDIO BACKDROP -->
         <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <img
@@ -96,13 +96,13 @@ function selectSection(index: number): void {
         </header>
 
         <!-- SMOOTH HORIZONTAL 4-SLIDE CAROUSEL -->
-        <main class="relative z-10 flex-1 overflow-hidden">
+        <main class="relative z-10 min-h-0 flex-1 overflow-hidden">
             <div
                 class="carousel-track flex h-full w-full"
                 :style="{ transform: `translateX(-${activeIndex * 100}%)` }"
             >
                 <!-- SLIDE 0: INICIO -->
-                <section class="flex h-full w-full shrink-0 items-center">
+                <section class="dark-scroll flex h-full w-full shrink-0 items-center overflow-y-auto py-6">
                     <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
                         <div class="max-w-xl">
                             <span
@@ -143,12 +143,12 @@ function selectSection(index: number): void {
                 </section>
 
                 <!-- SLIDE 1: GALERÍA -->
-                <section class="flex h-full w-full shrink-0 items-center">
+                <section class="dark-scroll h-full w-full shrink-0 overflow-y-auto">
                     <GallerySlide :accent-color="activeTheme.color" :whatsapp-link="demoWhatsappLink" />
                 </section>
 
                 <!-- SLIDE 2: SERVICIOS Y CURSOS -->
-                <section class="flex h-full w-full shrink-0 items-center">
+                <section class="dark-scroll h-full w-full shrink-0 overflow-y-auto">
                     <ServicesSlide
                         :accent-color="activeTheme.color"
                         :loading="loading"
@@ -160,7 +160,7 @@ function selectSection(index: number): void {
                 </section>
 
                 <!-- SLIDE 3: CITAS, POLÍTICAS Y UBICACIÓN -->
-                <section class="flex h-full w-full shrink-0 items-center">
+                <section class="dark-scroll h-full w-full shrink-0 overflow-y-auto">
                     <PoliciesSlide
                         :accent-color="activeTheme.color"
                         :booking-url="demoWhatsappLink()"

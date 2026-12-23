@@ -45,13 +45,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
-    <div class="mx-auto flex h-full w-full max-w-6xl flex-col justify-center px-4 sm:px-6">
-        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div class="mx-auto w-full max-w-6xl px-4 py-4 pb-6 sm:px-6 lg:flex lg:min-h-full lg:flex-col lg:justify-center lg:py-0">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-5">
             <div>
                 <p class="text-[10px] font-semibold tracking-[0.22em] uppercase" :style="{ color: accentColor }">
-                    Portafolio · @unaspao13
+                    Portafolio · Studio Lumière
                 </p>
-                <h2 class="font-editorial mt-1 text-3xl text-white sm:text-4xl">Galería de Diseños</h2>
+                <h2 class="font-editorial mt-1 text-2xl text-white sm:text-4xl">Galería de Diseños</h2>
             </div>
 
             <div class="flex flex-wrap gap-1.5">
@@ -59,7 +59,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
                     v-for="tab in (['Todos', 'Cat-Eye', 'Acrílico', 'Minimal'] as const)"
                     :key="tab"
                     type="button"
-                    class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition"
+                    class="rounded-full px-3 py-1 text-[11px] font-semibold transition sm:px-3.5 sm:py-1.5 sm:text-xs"
                     :class="activeFilter === tab ? 'bg-white text-[#141218]' : 'glass-pill text-white/75 hover:text-white'"
                     @click="activeFilter = tab"
                 >
@@ -68,30 +68,30 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
             </div>
         </div>
 
-        <div class="dark-scroll grid max-h-[58vh] gap-3.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-3">
             <button
                 v-for="(item, idx) in filtered"
                 :key="item.id"
                 type="button"
-                class="group relative overflow-hidden rounded-[24px] border border-white/15 bg-black/40 text-left transition duration-300 hover:-translate-y-1 hover:border-white/40"
+                class="group relative overflow-hidden rounded-[20px] border border-white/15 bg-black/40 text-left transition duration-300 hover:-translate-y-1 hover:border-white/40 sm:rounded-[24px]"
                 @click="openItem(idx)"
             >
-                <div class="aspect-[4/3] w-full overflow-hidden">
+                <div class="aspect-square w-full overflow-hidden sm:aspect-[4/3]">
                     <img
                         :src="item.image"
                         :alt="item.title"
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 </div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                <div class="absolute right-4 bottom-3.5 left-4 flex items-end justify-between gap-2">
-                    <div>
-                        <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                <div class="absolute right-3 bottom-3 left-3 flex items-end justify-between gap-1.5 sm:right-4 sm:bottom-3.5 sm:left-4">
+                    <div class="min-w-0">
+                        <span class="rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-semibold text-white backdrop-blur-md sm:px-2.5 sm:text-[10px]">
                             {{ item.tag }}
                         </span>
-                        <p class="mt-1 text-sm font-bold text-white">{{ item.title }}</p>
+                        <p class="mt-1 truncate text-xs font-bold text-white sm:text-sm">{{ item.title }}</p>
                     </div>
-                    <span class="text-xs font-semibold text-white/80 group-hover:text-white">Ver →</span>
+                    <span class="hidden shrink-0 text-xs font-semibold text-white/80 group-hover:text-white sm:inline">Ver →</span>
                 </div>
             </button>
         </div>
@@ -106,7 +106,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
                     aria-modal="true"
                     @click.self="closeModal"
                 >
-                    <div class="modal-card glass-dark relative grid w-full max-w-3xl overflow-hidden rounded-[30px] border border-white/15 md:grid-cols-12">
+                    <div class="modal-card glass-dark relative grid max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-[26px] border border-white/15 sm:rounded-[30px] md:grid-cols-12 md:overflow-hidden">
                         <!-- Close Button -->
                         <button
                             type="button"
@@ -166,7 +166,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
 
                                 <div class="mt-5 space-y-2 border-t border-white/10 pt-4 text-[11px] text-white/60">
                                     <p>✓ Personalizable en largo y tono</p>
-                                    <p>✓ Atención con cita previa · Paola Hernández</p>
+                                    <p>✓ Atención personalizada con cita previa</p>
                                 </div>
                             </div>
 

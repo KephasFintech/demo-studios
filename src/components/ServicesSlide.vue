@@ -21,20 +21,20 @@ const demoItems = [
 </script>
 
 <template>
-    <div class="mx-auto flex h-full w-full max-w-6xl flex-col justify-center px-4 sm:px-6">
-        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div class="mx-auto w-full max-w-6xl px-4 py-4 pb-6 sm:px-6 lg:flex lg:min-h-full lg:flex-col lg:justify-center lg:py-0">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-2 sm:mb-5 sm:gap-3">
             <div>
                 <p class="text-[10px] font-semibold tracking-[0.22em] uppercase" :style="{ color: accentColor }">
                     Catálogo sincronizado en vivo
                 </p>
-                <h2 class="font-editorial mt-1 text-3xl text-white sm:text-4xl">Servicios y Cursos</h2>
+                <h2 class="font-editorial mt-1 text-2xl text-white sm:text-4xl">Servicios y Cursos</h2>
             </div>
-            <span class="glass-pill rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white/80">
+            <span class="glass-pill rounded-full px-3 py-1 text-[11px] font-semibold text-white/80 sm:px-3.5 sm:py-1.5">
                 Studio Lumière · USD
             </span>
         </div>
 
-        <div class="dark-scroll grid max-h-[58vh] gap-4 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             <article
                 v-for="item in demoItems"
                 :key="item.ulid"
